@@ -1,0 +1,32 @@
+[2026-05-26 00:56:59] Watcher started (poll every 300s). Waiting for TTS in /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT
+[2026-05-26 00:56:59] TTS running... latest round=1 (next check in 300s)
+[2026-05-26 01:01:59] TTS running... latest round=1 (next check in 300s)
+[2026-05-26 01:06:59] TTS running... latest round=2 (next check in 300s)
+[2026-05-26 01:11:59] TTS running... latest round=2 (next check in 300s)
+[2026-05-26 01:16:59] TTS running... latest round=2 (next check in 300s)
+[2026-05-26 01:21:59] TTS running... latest round=3 (next check in 300s)
+[2026-05-26 01:26:59] TTS running... latest round=3 (next check in 300s)
+[2026-05-26 01:31:59] TTS running... latest round=3 (next check in 300s)
+[2026-05-26 01:36:59] TTS running... latest round=4 (next check in 300s)
+[2026-05-26 01:41:59] TTS running... latest round=4 (next check in 300s)
+[2026-05-26 01:46:59] TTS running... latest round=4 (next check in 300s)
+[2026-05-26 01:51:59] TTS running... latest round=5 (next check in 300s)
+[2026-05-26 01:56:59] TTS running... latest round=5 (next check in 300s)
+[2026-05-26 02:01:59] TTS running... latest round=5 (next check in 300s)
+[2026-05-26 02:06:59] TTS running... latest round=6 (next check in 300s)
+[2026-05-26 02:11:59] TTS running... latest round=6 (next check in 300s)
+[2026-05-26 02:16:59] TTS running... latest round=6 (next check in 300s)
+[2026-05-26 02:21:59] TTS running... latest round=7 (next check in 300s)
+[2026-05-26 02:26:59] TTS running... latest round=7 (next check in 300s)
+[2026-05-26 02:31:59] TTS running... latest round=7 (next check in 300s)
+[2026-05-26 02:36:59] TTS running... latest round=8 (next check in 300s)
+[2026-05-26 02:41:59] TTS running... latest round=8 (next check in 300s)
+[2026-05-26 02:46:59] TTS running... latest round=8 (next check in 300s)
+[2026-05-26 02:51:59] TTS running... latest round=8 (next check in 300s)
+[2026-05-26 02:56:59] TTS running... latest round=9 (next check in 300s)
+[2026-05-26 03:01:59] TTS running... latest round=9 (next check in 300s)
+[2026-05-26 03:07:00] TTS running... latest round=9 (next check in 300s)
+[2026-05-26 03:12:00] TTS process exited. Verifying artifacts...
+[2026-05-26 03:12:00] TTS success confirmed at 2026-05-26 03:12:00. Total watcher wait: 2h 15m 1s
+[2026-05-26 03:12:00] Committing Step 2 infrastructure fixes...
+[2026-05-26 03:12:00] Wrote TTS summary -> /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/logs/round0_tts_summary.txt

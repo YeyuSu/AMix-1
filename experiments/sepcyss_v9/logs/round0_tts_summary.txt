@@ -1,0 +1,39 @@
+generated_at=2026-05-26 03:12:00
+exp_dir=/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT
+tts_log_first_line=2026-05-26 00:35:32,606 - INFO - Parsed weights: {'pLDDT': 1.0}
+tts_log_last_line=2026-05-26 03:08:21,216 - INFO - Final round filtered samples pLDDT evaluation completed, results saved to /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/round_10/filtered_sequences_round_10.json
+watcher_started=2026-05-26 00:56:59
+watcher_finished=2026-05-26 03:12:00
+watcher_elapsed=2h 15m 1s
+
+--- tts.log tail (last 30 lines) ---
+2026-05-26 02:52:01,237 - INFO - Filtered sequences from round 9 saved to /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/round_9/filtered_sequences_round_9.json
+2026-05-26 02:52:01,237 - INFO - 
+=== Starting round 9 generation and evaluation ===
+2026-05-26 02:52:01,237 - INFO - Generating round 9 sequences for all samples...
+2026-05-26 02:56:46,733 - INFO - Evaluating round 9 sequences for all samples...
+2026-05-26 02:56:46,735 - INFO - Running evaluation tasks: pLDDT
+2026-05-26 02:56:46,735 - INFO - Starting evaluation pipeline with tasks: ['pLDDT']
+2026-05-26 02:56:46,735 - INFO - === Starting ESM-Fold evaluation (GPUs: 1) ===
+2026-05-26 03:07:26,109 - INFO - === ESM-Fold evaluation completed ===
+2026-05-26 03:07:26,109 - INFO - Evaluation pipeline completed for tasks: ['pLDDT']
+2026-05-26 03:07:26,115 - INFO - Filtering round 9 sequences for all samples...
+2026-05-26 03:07:26,122 - INFO - Filtered sequences from round 10 saved to /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/round_10/filtered_sequences_round_10.json
+2026-05-26 03:07:26,122 - INFO - 
+=== Plotting evaluation results ===
+2026-05-26 03:07:26,126 - INFO - Plotting evaluation curves for each sample...
+2026-05-26 03:07:27,843 - INFO - Plotting average evaluation curves for all samples...
+2026-05-26 03:07:28,507 - INFO - 
+=== Performing additional pLDDT evaluation on final round (round 10) filtered samples ===
+2026-05-26 03:07:28,507 - INFO - Starting additional pLDDT evaluation for round 10 filtered samples...
+2026-05-26 03:07:28,508 - INFO - Written 3 final round filtered sequences to temporary FASTA file: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/round_10/final_round_10_filtered_samples.fasta
+2026-05-26 03:07:28,508 - INFO - Running pLDDT evaluation for final round samples...
+2026-05-26 03:07:28,508 - INFO - Starting evaluation pipeline with tasks: ['pLDDT']
+2026-05-26 03:07:28,508 - INFO - === Starting ESM-Fold evaluation (GPUs: 1) ===
+2026-05-26 03:08:21,214 - INFO - === ESM-Fold evaluation completed ===
+2026-05-26 03:08:21,214 - INFO - Evaluation pipeline completed for tasks: ['pLDDT']
+2026-05-26 03:08:21,215 - INFO - Updated pLDDT score for sample AfSepCysS-V9 sequence 0: 75.5
+2026-05-26 03:08:21,215 - INFO - Updated pLDDT score for sample AfSepCysS-V9 sequence 1: 75.7
+2026-05-26 03:08:21,215 - INFO - Updated pLDDT score for sample AfSepCysS-V9 sequence 2: 75.6
+2026-05-26 03:08:21,215 - INFO - Successfully updated pLDDT scores for 3 sequences
+2026-05-26 03:08:21,216 - INFO - Final round filtered samples pLDDT evaluation completed, results saved to /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/round_10/filtered_sequences_round_10.json

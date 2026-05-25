@@ -485,3 +485,228 @@ RESULT: SUCCESS
 ================================================================
 [2026-05-25 20:47:18] END STEP: step01_baseline_plddt
 ================================================================
+
+================================================================
+[2026-05-25 20:50:13] STEP: step02_round0_tts
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: f382033a3ff4dccd45f2a6287caba7ac7b520183
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/step02_round0_tts.sh
+
+Building openfold attn_core_inplace_cuda CPU stub...
+running build_ext
+building 'attn_core_inplace_cuda' extension
+Emitting ninja build file /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/build.ninja...
+Compiling objects...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+/home/liutao/liutao_syy/lustre1/envs/AMix/bin/x86_64-conda-linux-gnu-g++ -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -pthread -B /home/liutao/liutao_syy/lustre1/envs/AMix/compiler_compat -shared /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda.o /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda_stub.o -L/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/torch/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so -> 
+Baseline pLDDT threshold: EVAL_FILTER=pLDDT>=75 (V9 baseline=77.60)
+experiments/sepcyss_v9/scripts/step02_round0_tts.sh:行7: ./run_tts.sh: Permission denied
+
+Exit code: 126
+RESULT: FAILED
+
+================================================================
+[2026-05-25 20:50:15] END STEP: step02_round0_tts
+================================================================
+
+================================================================
+[2026-05-25 20:50:43] STEP: step02_round0_tts
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: 656cb6de407cb8d69c8b6e19be09e9456302a8c7
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/step02_round0_tts.sh
+
+Building openfold attn_core_inplace_cuda CPU stub...
+running build_ext
+building 'attn_core_inplace_cuda' extension
+Emitting ninja build file /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/build.ninja...
+Compiling objects...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+/home/liutao/liutao_syy/lustre1/envs/AMix/bin/x86_64-conda-linux-gnu-g++ -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -pthread -B /home/liutao/liutao_syy/lustre1/envs/AMix/compiler_compat -shared /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda.o /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda_stub.o -L/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/torch/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so -> 
+Baseline pLDDT threshold: EVAL_FILTER=pLDDT>=75 (V9 baseline=77.60)
+==========================================
+TTS-MULTI-DEV Configuration
+==========================================
+Experiment directory: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT
+Filter window: 10
+Initial data: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/init_data
+Number of sequences: 50
+Iteration rounds: 10
+Top-K: 10
+Evaluation task weights: pLDDT:1.0
+Evaluation filter: pLDDT>=75
+Model checkpoint: ./ckpt/AMix-1-1.7b.ckpt
+Inference steps: 50
+Batch size: 600
+ESM-Fold GPUs: 1
+Sort by: weighted_score
+==========================================
+Executing command:
+python3 tts_EvoAMix-1.py         --exp-dir "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT"         --filter-window "10"         --init-data "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/init_data"         --rounds "10"         --top-k "10"         --eval-task-weights "pLDDT:1.0"         --ckpt-file "./ckpt/AMix-1-1.7b.ckpt"         --infer-step "50"         --beta1 "1.6"         --beta-time-order "1.0"         --init-t "80"         --mbcltbf "1"         --num-seqs "50"         --batch-size "600"         --infer-type "profile"         --esm-fold-gpus "1"         --target-ec "2.3.1.37"         --reaction "[CH3:1][N+:2]([CH3:3])([CH3:4])[CH2:5][CH:6]=[O:7].[O:9]=[O:10].[OH2:8]>>[CH3:1][N+:2]([CH3:3])([CH3:4])[CH2:5][C:6](=[O:7])[OH:8].[OH:9][OH:10]"         --target-temp "30.0"         --target-ph "5.0"         --sort-by "weighted_score" --eval-filter "pLDDT>=75"
+
+/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/Bio/pairwise2.py:278: BiopythonDeprecationWarning: Bio.pairwise2 has been deprecated, and we intend to remove it in a future release of Biopython. As an alternative, please consider using Bio.Align.PairwiseAligner as a replacement, and contact the Biopython developers if you still need the Bio.pairwise2 module.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/tts_EvoAMix-1.py", line 859, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/tts_EvoAMix-1.py", line 727, in main
+    logger.info(f"Parsed weights: {eval_weights}")
+AttributeError: 'NoneType' object has no attribute 'info'
+
+Experiment completed. Results saved in: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT
+
+Exit code: 0
+RESULT: SUCCESS
+
+================================================================
+[2026-05-25 20:50:58] END STEP: step02_round0_tts
+================================================================
+
+================================================================
+[2026-05-25 20:51:27] STEP: step02_round0_tts
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: 656cb6de407cb8d69c8b6e19be09e9456302a8c7
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/step02_round0_tts.sh
+
+Building openfold attn_core_inplace_cuda CPU stub...
+running build_ext
+building 'attn_core_inplace_cuda' extension
+Emitting ninja build file /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/build.ninja...
+Compiling objects...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+/home/liutao/liutao_syy/lustre1/envs/AMix/bin/x86_64-conda-linux-gnu-g++ -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -pthread -B /home/liutao/liutao_syy/lustre1/envs/AMix/compiler_compat -shared /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda.o /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda_stub.o -L/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/torch/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so -> 
+Baseline pLDDT threshold: EVAL_FILTER=pLDDT>=75 (V9 baseline=77.60)
+==========================================
+TTS-MULTI-DEV Configuration
+==========================================
+Experiment directory: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT
+Filter window: 10
+Initial data: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/init_data
+Number of sequences: 50
+Iteration rounds: 10
+Top-K: 10
+Evaluation task weights: pLDDT:1.0
+Evaluation filter: pLDDT>=75
+Model checkpoint: ./ckpt/AMix-1-1.7b.ckpt
+Inference steps: 50
+Batch size: 600
+ESM-Fold GPUs: 1
+Sort by: weighted_score
+==========================================
+Executing command:
+python3 tts_EvoAMix-1.py         --exp-dir "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT"         --filter-window "10"         --init-data "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/init_data"         --rounds "10"         --top-k "10"         --eval-task-weights "pLDDT:1.0"         --ckpt-file "./ckpt/AMix-1-1.7b.ckpt"         --infer-step "50"         --beta1 "1.6"         --beta-time-order "1.0"         --init-t "80"         --mbcltbf "1"         --num-seqs "50"         --batch-size "600"         --infer-type "profile"         --esm-fold-gpus "1"         --target-ec "2.3.1.37"         --reaction "[CH3:1][N+:2]([CH3:3])([CH3:4])[CH2:5][CH:6]=[O:7].[O:9]=[O:10].[OH2:8]>>[CH3:1][N+:2]([CH3:3])([CH3:4])[CH2:5][C:6](=[O:7])[OH:8].[OH:9][OH:10]"         --target-temp "30.0"         --target-ph "5.0"         --sort-by "weighted_score" --eval-filter "pLDDT>=75"
+
+/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/Bio/pairwise2.py:278: BiopythonDeprecationWarning: Bio.pairwise2 has been deprecated, and we intend to remove it in a future release of Biopython. As an alternative, please consider using Bio.Align.PairwiseAligner as a replacement, and contact the Biopython developers if you still need the Bio.pairwise2 module.
+  warnings.warn(
+2026-05-25 20:51:41,911 - INFO - Parsed weights: {'pLDDT': 1.0}
+2026-05-25 20:51:41,911 - INFO - Parsed filter conditions: {'pLDDT': {'operator': '>=', 'threshold': 75.0}}
+2026-05-25 20:51:41,925 - INFO - All evaluation metrics: ['pLDDT']
+2026-05-25 20:51:41,943 - INFO - 
+=== Starting round 0 generation and evaluation ===
+2026-05-25 20:51:41,943 - INFO - Generating round 0 sequences for all samples...
+/lustre1/liutao/liutao_syy/AMix-1/src/rollout.py:334: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  model.load_state_dict(torch.load(ckpt_path, map_location='cuda')['state_dict'])
+No A3M files found in /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/init_data, using fasta files instead
+Created initial JSON data with 1 samples
+Output saved to: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/data.json
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:01<01:32,  1.88s/it]  4%|▍         | 2/50 [00:04<02:00,  2.52s/it]  6%|▌         | 3/50 [00:08<02:12,  2.82s/it]  8%|▊         | 4/50 [00:11<02:16,  2.96s/it] 10%|█         | 5/50 [00:14<02:16,  3.04s/it] 12%|█▏        | 6/50 [00:17<02:16,  3.09s/it] 14%|█▍        | 7/50 [00:20<02:14,  3.13s/it] 16%|█▌        | 8/50 [00:23<02:12,  3.15s/it] 18%|█▊        | 9/50 [00:27<02:09,  3.17s/it] 20%|██        | 10/50 [00:30<02:07,  3.18s/it] 22%|██▏       | 11/50 [00:33<02:04,  3.19s/it] 24%|██▍       | 12/50 [00:36<02:01,  3.20s/it] 26%|██▌       | 13/50 [00:40<01:58,  3.21s/it] 28%|██▊       | 14/50 [00:43<01:55,  3.21s/it] 30%|███       | 15/50 [00:46<01:52,  3.22s/it] 32%|███▏      | 16/50 [00:49<01:49,  3.22s/it] 34%|███▍      | 17/50 [00:52<01:46,  3.22s/it] 36%|███▌      | 18/50 [00:56<01:43,  3.23s/it] 38%|███▊      | 19/50 [00:59<01:40,  3.23s/it] 40%|████      | 20/50 [01:02<01:37,  3.24s/it] 42%|████▏     | 21/50 [01:05<01:34,  3.24s/it] 44%|████▍     | 22/50 [01:09<01:31,  3.25s/it] 46%|████▌     | 23/50 [01:12<01:28,  3.26s/it] 48%|████▊     | 24/50 [01:15<01:24,  3.27s/it] 50%|█████     | 25/50 [01:19<01:21,  3.28s/it] 52%|█████▏    | 26/50 [01:22<01:18,  3.29s/it] 54%|█████▍    | 27/50 [01:25<01:15,  3.30s/it] 56%|█████▌    | 28/50 [01:29<01:12,  3.31s/it] 58%|█████▊    | 29/50 [01:32<01:09,  3.32s/it] 60%|██████    | 30/50 [01:35<01:06,  3.33s/it] 62%|██████▏   | 31/50 [01:39<01:03,  3.34s/it] 64%|██████▍   | 32/50 [01:42<01:00,  3.35s/it] 66%|██████▌   | 33/50 [01:45<00:57,  3.36s/it] 68%|██████▊   | 34/50 [01:49<00:53,  3.37s/it] 70%|███████   | 35/50 [01:52<00:50,  3.39s/it] 72%|███████▏  | 36/50 [01:56<00:48,  3.48s/it] 74%|███████▍  | 37/50 [02:00<00:46,  3.61s/it] 76%|███████▌  | 38/50 [02:04<00:44,  3.71s/it] 78%|███████▊  | 39/50 [02:08<00:42,  3.86s/it] 80%|████████  | 40/50 [02:12<00:40,  4.03s/it] 82%|████████▏ | 41/50 [02:17<00:37,  4.13s/it] 84%|████████▍ | 42/50 [02:22<00:34,  4.36s/it] 86%|████████▌ | 43/50 [02:26<00:31,  4.47s/it] 88%|████████▊ | 44/50 [02:32<00:28,  4.67s/it] 90%|█████████ | 45/50 [02:37<00:24,  4.82s/it] 92%|█████████▏| 46/50 [02:42<00:19,  4.96s/it] 94%|█████████▍| 47/50 [02:47<00:15,  5.08s/it] 96%|█████████▌| 48/50 [02:52<00:10,  5.10s/it] 98%|█████████▊| 49/50 [02:58<00:05,  5.13s/it]100%|██████████| 50/50 [03:03<00:00,  5.15s/it]100%|██████████| 50/50 [03:03<00:00,  3.67s/it]
+2026-05-25 20:55:08,539 - INFO - Evaluating round 0 sequences for all samples...
+2026-05-25 20:55:08,541 - INFO - Running evaluation tasks: pLDDT
+2026-05-25 20:55:08,541 - INFO - Starting evaluation pipeline with tasks: ['pLDDT']
+2026-05-25 20:55:08,541 - INFO - === Starting ESM-Fold evaluation (GPUs: 1) ===
+26/05/25 20:55:09 | INFO | root | Reading sequences from /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/round_0/tmp_round_0_all_samples.fasta
+26/05/25 20:55:09 | INFO | root | Loaded 50 sequences from /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/round_0/tmp_round_0_all_samples.fasta
+26/05/25 20:55:09 | INFO | root | Loading model
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/./evaluation/fold_eval_tts.py", line 271, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/./evaluation/fold_eval_tts.py", line 268, in main
+    run(args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/./evaluation/fold_eval_tts.py", line 190, in run
+    model = esm.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/pretrained.py", line 419, in esmfold_v1
+    import esm.esmfold.v1.pretrained
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 5, in <module>
+    from esm.esmfold.v1.esmfold import ESMFold
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/esmfold.py", line 20, in <module>
+    from esm.esmfold.v1.trunk import FoldingTrunk, FoldingTrunkConfig
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/trunk.py", line 11, in <module>
+    from openfold.model.structure_module import StructureModule
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/structure_module.py", line 24, in <module>
+    from openfold.model.primitives import Linear, LayerNorm, ipa_point_weights_init_
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/primitives.py", line 28, in <module>
+    from flash_attn.flash_attention import FlashAttention
+ModuleNotFoundError: No module named 'flash_attn.flash_attention'
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/tts_EvoAMix-1.py", line 858, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/tts_EvoAMix-1.py", line 809, in main
+    data = run_batch_evaluation(json_file, round_num, eval_tasks, args.exp_dir, args.esm_fold_gpus, args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/tts_EvoAMix-1.py", line 95, in run_batch_evaluation
+    verifier(tmp_fasta, eval_tasks, esm_fold_gpus, args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/metrics.py", line 739, in verifier
+    results["esm_fold"] = evaluate_esmfold(eval_file, esm_fold_gpus=esm_fold_gpus)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/metrics.py", line 194, in evaluate_esmfold
+    subprocess.run([
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python', './evaluation/fold_eval_tts.py', '-i', '/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/round_0/tmp_round_0_all_samples.fasta', '-o', '/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT/round_0', '-m', '', '--max-tokens-per-batch', '2000']' returned non-zero exit status 1.
+
+Experiment completed. Results saved in: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT
+
+Exit code: 0
+RESULT: SUCCESS
+
+================================================================
+[2026-05-25 20:55:10] END STEP: step02_round0_tts
+================================================================
+
+================================================================
+[2026-05-26 00:34:46] STEP: step02_round0_tts
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: f80b772a28d019ea9bdaf6ed2edb412dd157c6fc
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/step02_round0_tts.sh
+
+Already patched: primitives.py
+Patched seed.py: lightning seed_everything fallback
+Removing previous failed/incomplete run: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs/50_50_10_pLDDT
+Baseline pLDDT threshold: EVAL_FILTER=pLDDT>=75 (V9 baseline=77.60)
+Already patched: primitives.py
+Patched seed.py: lightning seed_everything fallback
+./run_tts.sh:行207: EXP_DIR: 未绑定的变量
+
+Exit code: 1
+RESULT: FAILED
+
+================================================================
+[2026-05-26 00:34:46] END STEP: step02_round0_tts
+================================================================
