@@ -12,7 +12,13 @@ src/.hydra/
 # Inference smoke test output
 src/output/
 
-# SepCysS TTS large artifacts
+# ESM-Fold model weights (large)
+src/checkpoints/
+build/
+
+# SepCysS third-party (cloned locally, not committed)
+experiments/sepcyss_v9/third_party/
+experiments/sepcyss_v9/baseline_fold/
 experiments/sepcyss_v9/round0_runs/**/data.json
 experiments/sepcyss_v9/round0_runs/**/round_*/
 experiments/sepcyss_v9/round0_runs/**/*.pdb

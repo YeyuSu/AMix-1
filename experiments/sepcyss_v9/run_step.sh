@@ -13,8 +13,14 @@ MAIN_LOG="${LOG_DIR}/sepcyss_v9_pipeline.log"
 STEP_LOG="${LOG_DIR}/${STEP_NAME}.log"
 CONDA_ENV="/home/liutao/liutao_syy/lustre1/envs/AMix"
 TMP_LOG="$(mktemp)"
+ENV_SH="${EXP_ROOT}/env.sh"
 
 mkdir -p "${LOG_DIR}"
+
+if [[ -f "${ENV_SH}" ]]; then
+    # shellcheck disable=SC1090
+    source "${ENV_SH}"
+fi
 
 log_block() {
     local msg="$1"
@@ -42,9 +48,14 @@ log_block() {
 
 set +e
 (
-    export PATH="${CONDA_ENV}/bin:${PATH}"
-    export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
-    export HUGGINGFACE_HUB_ENDPOINT="${HUGGINGFACE_HUB_ENDPOINT:-https://hf-mirror.com}"
+    if [[ -f "${ENV_SH}" ]]; then
+        # shellcheck disable=SC1090
+        source "${ENV_SH}"
+    else
+        export PATH="${CONDA_ENV}/bin:${PATH}"
+        export HF_ENDPOINT="${HF_ENDPOINT:-https://hf-mirror.com}"
+        export HUGGINGFACE_HUB_ENDPOINT="${HUGGINGFACE_HUB_ENDPOINT:-https://hf-mirror.com}"
+    fi
     cd "${PROJECT_ROOT}"
     "$@"
 ) >> "${TMP_LOG}" 2>&1

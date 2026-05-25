@@ -1,0 +1,4 @@
+mutant_id=AfSepCysS-V9
+sequence_length=360
+pLDDT=77.60
+pTM=0.838

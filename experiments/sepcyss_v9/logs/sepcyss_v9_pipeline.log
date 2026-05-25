@@ -39,3 +39,449 @@ RESULT: SUCCESS
 ================================================================
 [2026-05-25 19:56:05] END STEP: step00_prep
 ================================================================
+
+================================================================
+[2026-05-25 19:56:40] STEP: step01_baseline_plddt
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: a6fc609a0cc984b587b3e89048959bf5975baaaa
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/run_baseline_plddt.sh
+
+Input: ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+Output dir: ../experiments/sepcyss_v9/baseline_fold
+26/05/25 19:56:42 | INFO | root | Reading sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 19:56:42 | INFO | root | Loaded 1 sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 19:56:42 | INFO | root | Loading model
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 271, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 268, in main
+    run(args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 190, in run
+    model = esm.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/pretrained.py", line 419, in esmfold_v1
+    import esm.esmfold.v1.pretrained
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 5, in <module>
+    from esm.esmfold.v1.esmfold import ESMFold
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/esmfold.py", line 11, in <module>
+    from openfold.data.data_transforms import make_atom14_masks
+ModuleNotFoundError: No module named 'openfold'
+
+Exit code: 1
+RESULT: FAILED
+
+================================================================
+[2026-05-25 19:56:42] END STEP: step01_baseline_plddt
+================================================================
+
+================================================================
+[2026-05-25 20:00:05] STEP: step01_baseline_plddt
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: a6fc609a0cc984b587b3e89048959bf5975baaaa
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/run_baseline_plddt.sh
+
+Input: ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+Output dir: ../experiments/sepcyss_v9/baseline_fold
+26/05/25 20:00:06 | INFO | root | Reading sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:00:06 | INFO | root | Loaded 1 sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:00:06 | INFO | root | Loading model
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 271, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 268, in main
+    run(args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 190, in run
+    model = esm.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/pretrained.py", line 419, in esmfold_v1
+    import esm.esmfold.v1.pretrained
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 5, in <module>
+    from esm.esmfold.v1.esmfold import ESMFold
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/esmfold.py", line 20, in <module>
+    from esm.esmfold.v1.trunk import FoldingTrunk, FoldingTrunkConfig
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/trunk.py", line 11, in <module>
+    from openfold.model.structure_module import StructureModule
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/structure_module.py", line 25, in <module>
+    from openfold.model.primitives import Linear, LayerNorm, ipa_point_weights_init_
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/primitives.py", line 38, in <module>
+    from openfold.utils.kernel.attention_core import attention_core
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/attention_core.py", line 20, in <module>
+    attn_core_inplace_cuda = importlib.import_module("attn_core_inplace_cuda")
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+ModuleNotFoundError: No module named 'attn_core_inplace_cuda'
+
+Exit code: 1
+RESULT: FAILED
+
+================================================================
+[2026-05-25 20:00:08] END STEP: step01_baseline_plddt
+================================================================
+
+================================================================
+[2026-05-25 20:02:33] STEP: step01_baseline_plddt
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: a6fc609a0cc984b587b3e89048959bf5975baaaa
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/run_baseline_plddt.sh
+
+Input: ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+Output dir: ../experiments/sepcyss_v9/baseline_fold
+26/05/25 20:02:34 | INFO | root | Reading sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:02:34 | INFO | root | Loaded 1 sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:02:34 | INFO | root | Loading model
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 271, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 268, in main
+    run(args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 190, in run
+    model = esm.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/pretrained.py", line 419, in esmfold_v1
+    import esm.esmfold.v1.pretrained
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 5, in <module>
+    from esm.esmfold.v1.esmfold import ESMFold
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/esmfold.py", line 20, in <module>
+    from esm.esmfold.v1.trunk import FoldingTrunk, FoldingTrunkConfig
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/trunk.py", line 11, in <module>
+    from openfold.model.structure_module import StructureModule
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/structure_module.py", line 47, in <module>
+    attn_core_inplace_cuda = importlib.import_module("attn_core_inplace_cuda")
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+ModuleNotFoundError: No module named 'attn_core_inplace_cuda'
+
+Exit code: 1
+RESULT: FAILED
+
+================================================================
+[2026-05-25 20:02:38] END STEP: step01_baseline_plddt
+================================================================
+
+================================================================
+[2026-05-25 20:02:57] STEP: step01_baseline_plddt
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: a6fc609a0cc984b587b3e89048959bf5975baaaa
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/run_baseline_plddt.sh
+
+Input: ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+Output dir: ../experiments/sepcyss_v9/baseline_fold
+26/05/25 20:02:58 | INFO | root | Reading sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:02:58 | INFO | root | Loaded 1 sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:02:58 | INFO | root | Loading model
+Downloading: "https://dl.fbaipublicfiles.com/fair-esm/models/esmfold_3B_v1.pt" to ./checkpoints/esmfold_3B_v1.pt
+Downloading: "https://dl.fbaipublicfiles.com/fair-esm/models/esm2_t36_3B_UR50D.pt" to ./checkpoints/esm2_t36_3B_UR50D.pt
+Downloading: "https://dl.fbaipublicfiles.com/fair-esm/regression/esm2_t36_3B_UR50D-contact-regression.pt" to ./checkpoints/esm2_t36_3B_UR50D-contact-regression.pt
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 271, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 268, in main
+    run(args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 190, in run
+    model = esm.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/pretrained.py", line 420, in esmfold_v1
+    return esm.esmfold.v1.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 54, in esmfold_v1
+    return _load_model("esmfold_3B_v1")
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 29, in _load_model
+    raise RuntimeError(f"Keys '{', '.join(missing_essential_keys)}' are missing.")
+RuntimeError: Keys 'trunk.structure_module.ipa.linear_q_points.linear.weight, trunk.structure_module.ipa.linear_q_points.linear.bias, trunk.structure_module.ipa.linear_kv_points.linear.weight, trunk.structure_module.ipa.linear_kv_points.linear.bias' are missing.
+
+Exit code: 1
+RESULT: FAILED
+
+================================================================
+[2026-05-25 20:13:38] END STEP: step01_baseline_plddt
+================================================================
+
+================================================================
+[2026-05-25 20:33:34] STEP: step01_baseline_plddt
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: a6fc609a0cc984b587b3e89048959bf5975baaaa
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/run_baseline_plddt.sh
+
+Cloning openfold v2.2.0 for ESM-Fold dependency...
+正克隆到 '/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold'...
+致命错误：无法访问 'https://github.com/aqlaboratory/openfold.git/'：Empty reply from server
+/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/env.sh: 第 15 行:cd: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold: No such file or directory
+Building openfold attn_core_inplace_cuda CPU stub...
+/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/env.sh: 第 21 行:cd: /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold: No such file or directory
+Input: ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+Output dir: ../experiments/sepcyss_v9/baseline_fold
+26/05/25 20:36:10 | INFO | root | Reading sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:36:10 | INFO | root | Loaded 1 sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:36:10 | INFO | root | Loading model
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 271, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 268, in main
+    run(args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 190, in run
+    model = esm.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/pretrained.py", line 419, in esmfold_v1
+    import esm.esmfold.v1.pretrained
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 5, in <module>
+    from esm.esmfold.v1.esmfold import ESMFold
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/esmfold.py", line 11, in <module>
+    from openfold.data.data_transforms import make_atom14_masks
+ModuleNotFoundError: No module named 'openfold'
+
+Exit code: 1
+RESULT: FAILED
+
+================================================================
+[2026-05-25 20:36:10] END STEP: step01_baseline_plddt
+================================================================
+
+================================================================
+[2026-05-25 20:44:10] STEP: step01_baseline_plddt
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: a6fc609a0cc984b587b3e89048959bf5975baaaa
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/run_baseline_plddt.sh
+
+Building openfold attn_core_inplace_cuda CPU stub...
+running build_ext
+building 'attn_core_inplace_cuda' extension
+Emitting ninja build file /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/build.ninja...
+Compiling objects...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+/home/liutao/liutao_syy/lustre1/envs/AMix/bin/x86_64-conda-linux-gnu-g++ -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -pthread -B /home/liutao/liutao_syy/lustre1/envs/AMix/compiler_compat -shared /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda.o /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda_stub.o -L/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/torch/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so -> 
+Input: ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+Output dir: ../experiments/sepcyss_v9/baseline_fold
+26/05/25 20:44:13 | INFO | root | Reading sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:44:13 | INFO | root | Loaded 1 sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:44:13 | INFO | root | Loading model
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 271, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 268, in main
+    run(args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 190, in run
+    model = esm.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/pretrained.py", line 419, in esmfold_v1
+    import esm.esmfold.v1.pretrained
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 5, in <module>
+    from esm.esmfold.v1.esmfold import ESMFold
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/esmfold.py", line 11, in <module>
+    from openfold.data.data_transforms import make_atom14_masks
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/__init__.py", line 1, in <module>
+    from . import model
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/__init__.py", line 11, in <module>
+    _modules = [(m, importlib.import_module("." + m, __name__)) for m in __all__]
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/__init__.py", line 11, in <listcomp>
+    _modules = [(m, importlib.import_module("." + m, __name__)) for m in __all__]
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/evoformer.py", line 22, in <module>
+    from openfold.model.primitives import Linear, LayerNorm
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/primitives.py", line 28, in <module>
+    from flash_attn.flash_attention import FlashAttention
+ModuleNotFoundError: No module named 'flash_attn.flash_attention'
+
+Exit code: 1
+RESULT: FAILED
+
+================================================================
+[2026-05-25 20:44:13] END STEP: step01_baseline_plddt
+================================================================
+
+================================================================
+[2026-05-25 20:44:37] STEP: step01_baseline_plddt
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: a6fc609a0cc984b587b3e89048959bf5975baaaa
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/run_baseline_plddt.sh
+
+Building openfold attn_core_inplace_cuda CPU stub...
+running build_ext
+building 'attn_core_inplace_cuda' extension
+Emitting ninja build file /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/build.ninja...
+Compiling objects...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+/home/liutao/liutao_syy/lustre1/envs/AMix/bin/x86_64-conda-linux-gnu-g++ -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -pthread -B /home/liutao/liutao_syy/lustre1/envs/AMix/compiler_compat -shared /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda.o /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda_stub.o -L/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/torch/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so -> 
+Input: ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+Output dir: ../experiments/sepcyss_v9/baseline_fold
+26/05/25 20:44:40 | INFO | root | Reading sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:44:40 | INFO | root | Loaded 1 sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:44:40 | INFO | root | Loading model
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 271, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 268, in main
+    run(args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 190, in run
+    model = esm.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/pretrained.py", line 419, in esmfold_v1
+    import esm.esmfold.v1.pretrained
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 5, in <module>
+    from esm.esmfold.v1.esmfold import ESMFold
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/esmfold.py", line 11, in <module>
+    from openfold.data.data_transforms import make_atom14_masks
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/__init__.py", line 1, in <module>
+    from . import model
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/__init__.py", line 11, in <module>
+    _modules = [(m, importlib.import_module("." + m, __name__)) for m in __all__]
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/__init__.py", line 11, in <listcomp>
+    _modules = [(m, importlib.import_module("." + m, __name__)) for m in __all__]
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/evoformer.py", line 22, in <module>
+    from openfold.model.primitives import Linear, LayerNorm
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/model/primitives.py", line 35, in <module>
+    from openfold.utils.checkpointing import get_checkpoint_fn
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/__init__.py", line 13, in <module>
+    _modules = [(m, importlib.import_module("." + m, __name__)) for m in __all__]
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/__init__.py", line 13, in <listcomp>
+    _modules = [(m, importlib.import_module("." + m, __name__)) for m in __all__]
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/logger.py", line 18, in <module>
+    import dllogger as logger
+ModuleNotFoundError: No module named 'dllogger'
+
+Exit code: 1
+RESULT: FAILED
+
+================================================================
+[2026-05-25 20:44:40] END STEP: step01_baseline_plddt
+================================================================
+
+================================================================
+[2026-05-25 20:45:50] STEP: step01_baseline_plddt
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: a6fc609a0cc984b587b3e89048959bf5975baaaa
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/run_baseline_plddt.sh
+
+Building openfold attn_core_inplace_cuda CPU stub...
+running build_ext
+building 'attn_core_inplace_cuda' extension
+Emitting ninja build file /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/build.ninja...
+Compiling objects...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+/home/liutao/liutao_syy/lustre1/envs/AMix/bin/x86_64-conda-linux-gnu-g++ -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -pthread -B /home/liutao/liutao_syy/lustre1/envs/AMix/compiler_compat -shared /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda.o /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda_stub.o -L/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/torch/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so -> 
+Input: ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+Output dir: ../experiments/sepcyss_v9/baseline_fold
+26/05/25 20:45:53 | INFO | root | Reading sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:45:53 | INFO | root | Loaded 1 sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:45:53 | INFO | root | Loading model
+Traceback (most recent call last):
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 271, in <module>
+    main()
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 268, in main
+    run(args)
+  File "/lustre1/liutao/liutao_syy/AMix-1/src/evaluation/fold_eval_tts.py", line 190, in run
+    model = esm.pretrained.esmfold_v1()
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/pretrained.py", line 419, in esmfold_v1
+    import esm.esmfold.v1.pretrained
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/pretrained.py", line 5, in <module>
+    from esm.esmfold.v1.esmfold import ESMFold
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/esm/esmfold/v1/esmfold.py", line 11, in <module>
+    from openfold.data.data_transforms import make_atom14_masks
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/data/data_transforms.py", line 25, in <module>
+    from openfold.utils.rigid_utils import Rotation, Rigid
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/__init__.py", line 13, in <module>
+    _modules = [(m, importlib.import_module("." + m, __name__)) for m in __all__]
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/__init__.py", line 13, in <listcomp>
+    _modules = [(m, importlib.import_module("." + m, __name__)) for m in __all__]
+  File "/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/seed.py", line 5, in <module>
+    from pytorch_lightning.utilities.seed import seed_everything
+ImportError: cannot import name 'seed_everything' from 'pytorch_lightning.utilities.seed' (/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/pytorch_lightning/utilities/seed.py)
+
+Exit code: 1
+RESULT: FAILED
+
+================================================================
+[2026-05-25 20:46:14] END STEP: step01_baseline_plddt
+================================================================
+
+================================================================
+[2026-05-25 20:46:38] STEP: step01_baseline_plddt
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: a6fc609a0cc984b587b3e89048959bf5975baaaa
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/run_baseline_plddt.sh
+
+Building openfold attn_core_inplace_cuda CPU stub...
+running build_ext
+building 'attn_core_inplace_cuda' extension
+Emitting ninja build file /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/build.ninja...
+Compiling objects...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+ninja: no work to do.
+/home/liutao/liutao_syy/lustre1/envs/AMix/bin/x86_64-conda-linux-gnu-g++ -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -fPIC -O2 -isystem /home/liutao/liutao_syy/lustre1/envs/AMix/include -pthread -B /home/liutao/liutao_syy/lustre1/envs/AMix/compiler_compat -shared /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda.o /lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/build/temp.linux-x86_64-cpython-310/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/third_party/openfold/openfold/utils/kernel/csrc/softmax_cuda_stub.o -L/home/liutao/liutao_syy/lustre1/envs/AMix/lib/python3.10/site-packages/torch/lib -lc10 -ltorch -ltorch_cpu -ltorch_python -o build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so
+copying build/lib.linux-x86_64-cpython-310/attn_core_inplace_cuda.cpython-310-x86_64-linux-gnu.so -> 
+Input: ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+Output dir: ../experiments/sepcyss_v9/baseline_fold
+26/05/25 20:46:41 | INFO | root | Reading sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:46:41 | INFO | root | Loaded 1 sequences from ../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta
+26/05/25 20:46:41 | INFO | root | Loading model
+26/05/25 20:47:06 | INFO | root | Starting Predictions
+26/05/25 20:47:18 | INFO | root | Predicted structure for AfSepCysS-V9 with length 360, pLDDT 77.6, pTM 0.838 in 12.1s. 1 / 1 completed.
+26/05/25 20:47:18 | INFO | root | Average pLDDT: 77.56700134277344
+Average pTM: 0.8376432657241821
+
+baseline pLDDT=77.60 pTM=0.838 -> ../experiments/sepcyss_v9/baseline_plddt.txt
+
+Exit code: 0
+RESULT: SUCCESS
+
+================================================================
+[2026-05-25 20:47:18] END STEP: step01_baseline_plddt
+================================================================
