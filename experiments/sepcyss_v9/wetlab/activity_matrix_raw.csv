@@ -1,0 +1,9 @@
+mutant_id,thiol_id,replicate,FL,OD600,readthrough_pct,mg_per_L,notes
+V9,GlycoC,1,,,,,
+V9,GlycoC,2,,,,,
+V9,GlycoC,3,,,,,
+V9,BiotinC,1,,,,,
+V9,PhC,1,,,,,
+V9,GluC,1,,,,,
+V9,CysC,1,,,,,
+V_opt-1,GlycoC,1,,,,,
