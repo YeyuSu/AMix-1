@@ -39,8 +39,7 @@ def setup_logger(exp_dir):
     eh.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
     root.addHandler(eh)
 
-
-    return logger
+    return logging.getLogger()
 
 
 logger = None  # Global logger variable
