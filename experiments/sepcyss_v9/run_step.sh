@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SepCysS V9 pipeline step runner: log + exit code tracking
+# SepCysS V9 pipeline step runner: timestamped log + duration + exit code tracking
 # Usage: ./run_step.sh <step_name> <command...>
 set -uo pipefail
 
@@ -15,12 +15,29 @@ CONDA_ENV="/home/liutao/liutao_syy/lustre1/envs/AMix"
 TMP_LOG="$(mktemp)"
 ENV_SH="${EXP_ROOT}/env.sh"
 
+STEP_START_TS="$(date '+%Y-%m-%d %H:%M:%S')"
+STEP_START_EPOCH="$(date +%s)"
+
 mkdir -p "${LOG_DIR}"
 
 if [[ -f "${ENV_SH}" ]]; then
     # shellcheck disable=SC1090
     source "${ENV_SH}"
 fi
+
+format_elapsed() {
+    local total="$1"
+    local h=$((total / 3600))
+    local m=$(((total % 3600) / 60))
+    local s=$((total % 60))
+    if (( h > 0 )); then
+        printf '%dh %dm %ds' "${h}" "${m}" "${s}"
+    elif (( m > 0 )); then
+        printf '%dm %ds' "${m}" "${s}"
+    else
+        printf '%ds' "${s}"
+    fi
+}
 
 log_block() {
     local msg="$1"
@@ -32,6 +49,7 @@ log_block() {
 
 {
     log_block "STEP: ${STEP_NAME}"
+    echo "Started at: ${STEP_START_TS} (epoch ${STEP_START_EPOCH})"
     echo "Hostname: $(hostname)"
     echo "User: $(whoami)"
     echo "PWD: $(pwd)"
@@ -62,15 +80,22 @@ set +e
 RC=$?
 set -e
 
+STEP_END_TS="$(date '+%Y-%m-%d %H:%M:%S')"
+STEP_END_EPOCH="$(date +%s)"
+STEP_ELAPSED=$((STEP_END_EPOCH - STEP_START_EPOCH))
+STEP_ELAPSED_FMT="$(format_elapsed "${STEP_ELAPSED}")"
+
 {
     echo ""
+    echo "Finished at: ${STEP_END_TS} (epoch ${STEP_END_EPOCH})"
+    echo "Elapsed: ${STEP_ELAPSED_FMT} (${STEP_ELAPSED}s)"
     echo "Exit code: ${RC}"
     if [[ ${RC} -eq 0 ]]; then
         echo "RESULT: SUCCESS"
     else
         echo "RESULT: FAILED"
     fi
-    log_block "END STEP: ${STEP_NAME}"
+    log_block "END STEP: ${STEP_NAME} | elapsed ${STEP_ELAPSED_FMT}"
 } >> "${TMP_LOG}" 2>&1
 
 cat "${TMP_LOG}" | tee -a "${MAIN_LOG}" "${STEP_LOG}"

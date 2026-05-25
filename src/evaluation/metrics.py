@@ -1,6 +1,7 @@
 # Copyright (c) 2025 Institute for AI Industry Research (AIR), Tsinghua University, and AI For Science Group, Shanghai Artificial Intelligence Laboratory
 # SPDX-License-Identifier: Apache-2.0
 import os
+import sys
 import subprocess
 import logging
 import threading
@@ -14,6 +15,14 @@ logger = logging.getLogger(__name__)
 
 ESM_MODEL_PATH = ''   # Set your ESMFold model path here, or leave empty to automatically download
 TMALIGN_EXEC_PATH = './evaluation/TMalign/TMalign'  # Set your TMalign executable path here
+PYTHON = sys.executable
+
+
+def _subprocess_env(extra=None):
+    env = os.environ.copy()
+    if extra:
+        env.update(extra)
+    return env
 
 
 def compute_identity(seq1, seq2):
@@ -32,11 +41,9 @@ def evaluate_novelty(eval_file, args=None):
     """
     logger.info("=== Starting novelty evaluation ===")
     
-    if args is None or not hasattr(args, "init_data"):
-        ref_dir = "/mnt/workspace/zhoujiang/data/CAMEO_20/CAMEO_20"
-        logger.warning("Missing init_data argument, using default directory: %s", ref_dir)
-    else:   
-        ref_dir = args.init_data
+    if args is None or not hasattr(args, "init_data") or not args.init_data:
+        raise ValueError("init_data is required for novelty evaluation")
+    ref_dir = args.init_data
 
     abs_eval_file = os.path.abspath(eval_file)
     designed_seqs = parse_fasta(abs_eval_file)
@@ -168,7 +175,7 @@ def evaluate_esmfold(eval_file, script_dir="./evaluation/", esm_fold_gpus=1, arg
             env = os.environ.copy()
             env["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
             subprocess.run([
-                "python", os.path.join(script_dir, "fold_eval_tts.py"),
+                PYTHON, os.path.join(script_dir, "fold_eval_tts.py"),
                 "-i", file_path,
                 "-o", os.path.dirname(file_path),
                 "-m", ESM_MODEL_PATH,
@@ -194,12 +201,12 @@ def evaluate_esmfold(eval_file, script_dir="./evaluation/", esm_fold_gpus=1, arg
         return "ESM-Fold multi-GPU evaluation completed"
     else:
         subprocess.run([
-            "python", os.path.join(script_dir, "fold_eval_tts.py"),
+            PYTHON, os.path.join(script_dir, "fold_eval_tts.py"),
             "-i", abs_eval_file,
             "-o", os.path.dirname(abs_eval_file),
             "-m", ESM_MODEL_PATH,
             "--max-tokens-per-batch", "2000"
-        ], check=True)
+        ], check=True, env=_subprocess_env())
         logger.info("=== ESM-Fold evaluation completed ===")
         return "ESM-Fold evaluation completed"
 
@@ -367,7 +374,7 @@ def evaluate_rosetta_energy(eval_file, script_dir=None, esm_fold_gpus=1, args=No
             env["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
             # Run ESM-Fold to generate PDB files
             subprocess.run([
-                "python", os.path.join(script_dir, "fold_eval_tts.py"),
+                PYTHON, os.path.join(script_dir, "fold_eval_tts.py"),
                 "-i", file_path,
                 "-o", os.path.dirname(file_path),
                 "-m", ESM_MODEL_PATH,
@@ -376,9 +383,9 @@ def evaluate_rosetta_energy(eval_file, script_dir=None, esm_fold_gpus=1, args=No
             
             # Use subprocess to calculate Rosetta Energy
             subprocess.run([
-                "python", "-c", 
+                PYTHON, "-c", 
                 f"from evaluation.rosetta_energy import eval_from_fasta_pdb; eval_from_fasta_pdb('{file_path}')"
-            ], check=True)
+            ], check=True, env=_subprocess_env())
         
         # Create and start threads
         threads = []
@@ -414,18 +421,18 @@ def evaluate_rosetta_energy(eval_file, script_dir=None, esm_fold_gpus=1, args=No
     else:
         # Single process mode, directly call ESM-Fold
         subprocess.run([
-            "python", os.path.join(script_dir, "fold_eval_tts.py"),
+            PYTHON, os.path.join(script_dir, "fold_eval_tts.py"),
             "-i", abs_eval_file,
             "-o", os.path.dirname(abs_eval_file),
             "-m", ESM_MODEL_PATH,
             "--max-tokens-per-batch", "2000"
-        ], check=True)
+        ], check=True, env=_subprocess_env())
         
         # Calculate Rosetta Energy using subprocess
         subprocess.run([
-            "python", "-c", 
+            PYTHON, "-c", 
             f"from evaluation.rosetta_energy import eval_from_fasta_pdb; eval_from_fasta_pdb('{abs_eval_file}')"
-        ], check=True)
+        ], check=True, env=_subprocess_env())
     
     logger.info("=== Rosetta Energy evaluation completed ===")
     return "Rosetta Energy evaluation completed"

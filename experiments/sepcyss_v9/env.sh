@@ -16,8 +16,17 @@ if [[ ! -d "${OPENFOLD_DIR}/openfold" ]]; then
 fi
 
 # Build CPU stub for attn_core_inplace_cuda if missing (ESM-Fold dependency)
-if [[ ! -f "${OPENFOLD_DIR}/attn_core_inplace_cuda"*.so ]]; then
+shopt -s nullglob
+stub_so=("${OPENFOLD_DIR}"/attn_core_inplace_cuda*.so)
+if (( ${#stub_so[@]} == 0 )); then
   echo "Building openfold attn_core_inplace_cuda CPU stub..."
   (cd "${OPENFOLD_DIR}" && python setup_stub.py build_ext --inplace)
 fi
+shopt -u nullglob
+
+COMPAT_SCRIPT="${PROJECT_ROOT}/experiments/sepcyss_v9/scripts/apply_openfold_compat.sh"
+if [[ -f "${COMPAT_SCRIPT}" ]]; then
+  bash "${COMPAT_SCRIPT}" "${OPENFOLD_DIR}"
+fi
+
 export PYTHONPATH="${OPENFOLD_DIR}:${PYTHONPATH:-}"

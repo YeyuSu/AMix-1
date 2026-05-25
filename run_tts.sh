@@ -1,5 +1,14 @@
 #!/bin/bash
-cd ./src
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ENV_SH="${SCRIPT_DIR}/experiments/sepcyss_v9/env.sh"
+if [[ -f "${ENV_SH}" ]]; then
+  # shellcheck disable=SC1090
+  source "${ENV_SH}"
+fi
+
+cd "${SCRIPT_DIR}/src"
 ###### TTS LAUNCHER ######
 
 # =============================================================================
@@ -51,6 +60,7 @@ MBCLTBF=1
 BATCH_SIZE=600
 INFER_TYPE="profile"
 ESM_FOLD_GPUS=1
+EXP_DIR=""
 
 # Target parameters
 TARGET_EC="2.3.1.37"
@@ -257,10 +267,16 @@ main() {
     echo ""
     
     eval $CMD
-    
+    local rc=$?
     echo ""
-    echo "Experiment completed. Results saved in: $EXP_DIR"
+    if [[ ${rc} -eq 0 ]]; then
+        echo "Experiment completed. Results saved in: $EXP_DIR"
+    else
+        echo "Experiment FAILED (exit ${rc}). Check tts.log in: $EXP_DIR"
+    fi
+    return "${rc}"
 }
 
 # Run main function with all arguments
 main "$@"
+exit $?
