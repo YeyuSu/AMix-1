@@ -10,10 +10,10 @@ cd ./src
 CKPT_FILE="./ckpt/AMix-1-1.7b.ckpt"  # e.g., "./ckpt/AMix-1-1.7b.ckpt"
 
 # TODO: Set your initial data directory path  
-INIT_DATA="/tos-bjml-ai4s-serving/users/zhoujiang/data/CASP14_orphan"  # e.g., "/path/to/your/data/CASP14_orphan"
+INIT_DATA="/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/init_data"
 
 # TODO: Set your experiment output base directory
-EXP_BASE_DIR="/tos-bjml-ai4s-serving/users/zhoujiang/exp_release/test"  # e.g., "/path/to/your/experiments"
+EXP_BASE_DIR="/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs"
 
 # =============================================================================
 # DEFAULT PARAMETERS - MODIFY AS NEEDED
@@ -31,20 +31,20 @@ EVAL_TASK_WEIGHTS="pLDDT:1.0"
 # Evaluation filter - Format: "metric1>value1,metric2<value2"
 # Supports: >, <, >=, <=, ==, !=
 # Example: pLDDT>80,progen_nll<10
-EVAL_FILTER=""
+EVAL_FILTER="pLDDT>=75"
 
 # Iteration and generation parameters
-ROUNDS=1
-NUM_SEQS=5
-INFER_STEP=10
+ROUNDS=10
+NUM_SEQS=50
+INFER_STEP=50
 SORT_BY="weighted_score"
 
 # Model parameters
 FILTER_WINDOW=$ROUNDS
-TOP_K=5
+TOP_K=10
 BETA1=1.6
 BETA_TIME_ORDER=1.0
-INIT_T=99
+INIT_T=80
 MBCLTBF=1
 
 # Inference parameters
@@ -223,7 +223,7 @@ main() {
     mkdir -p "$EXP_DIR"
     
     # Build command
-    CMD="python3 ./src/tts_EvoAMix-1.py \
+    CMD="python3 tts_EvoAMix-1.py \
         --exp-dir \"$EXP_DIR\" \
         --filter-window \"$FILTER_WINDOW\" \
         --init-data \"$INIT_DATA\" \

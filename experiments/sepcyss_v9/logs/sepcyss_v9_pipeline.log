@@ -1,0 +1,41 @@
+
+================================================================
+[2026-05-25 19:55:40] STEP: step00_prep
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: b88c384008187c107b0c1533b6c703621486878f
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+
+================================================================
+[2026-05-25 19:56:05] STEP: step00_prep
+================================================================
+Hostname: login03
+User: liutao_syy
+PWD: /lustre1/liutao/liutao_syy/AMix-1
+Git branch: sepcyss/v9-evolution
+Git commit: b88c384008187c107b0c1533b6c703621486878f
+Conda env: /home/liutao/liutao_syy/lustre1/envs/AMix
+Python: /home/liutao/liutao_syy/lustre1/envs/AMix/bin/python (Python 3.10.20)
+Command: bash experiments/sepcyss_v9/scripts/step00_prep.sh
+
+Checking init FASTA...
+seq_id: >AfSepCysS-V9
+length: 360
+Checking run_tts.sh SepCysS config...
+INIT_DATA="/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/init_data"
+EXP_BASE_DIR="/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_runs"
+ROUNDS=10
+NUM_SEQS=50
+TOP_K=10
+INIT_T=80
+Step 0 prep OK
+
+Exit code: 0
+RESULT: SUCCESS
+
+================================================================
+[2026-05-25 19:56:05] END STEP: step00_prep
+================================================================

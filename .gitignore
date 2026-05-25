@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Model weights and HF download cache (large)
+src/ckpt/
+src/AMix-1-1.7B/
+src/.hydra/
+
+# Inference smoke test output
+src/output/
+
+# SepCysS TTS large artifacts
+experiments/sepcyss_v9/round0_runs/**/data.json
+experiments/sepcyss_v9/round0_runs/**/round_*/
+experiments/sepcyss_v9/round0_runs/**/*.pdb
+experiments/sepcyss_v9/round0_runs/**/plot/
+
+# ESM-Fold structures
+*.pdb
+
+# IDE / OS
+.DS_Store
+*.swp
