@@ -1,8 +1,5 @@
-# Full AF3 run outputs + MSA-heavy data (large); use fixtures/ for tests
-afsepcyss_v9dimer_phsh/
-!fixtures/
-!fixtures/**
+# Full AF3 run outputs at repo example root (large); parser fixtures live under fixtures/
+/afsepcyss_v9dimer_phsh/
 **/*_confidences.json
-!fixtures/**/*_confidences.json
 **/*_data.json
 **/*.cif
