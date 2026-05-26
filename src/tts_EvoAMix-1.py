@@ -129,6 +129,9 @@ def run_batch_evaluation(json_file, round_idx, eval_tasks, exp_dir, esm_fold_gpu
                         elif eval_task == "progen_nll":
                             logger.warning(f"Setting default progen_nll score (10.0) for testing...")
                             entry['score'][eval_task] = 10.0
+                        elif eval_task == "esm_fitness":
+                            logger.warning(f"Setting default esm_fitness score (0.0) for testing...")
+                            entry['score'][eval_task] = 0.0
                         else:
                             logger.warning(f"Setting default {eval_task} score (0.0) for testing...")
                             entry['score'][eval_task] = 0.0
@@ -597,19 +600,20 @@ def plot_samples_average_filtered(args, filtered_data_all_rounds, plot_dir, eval
         plt.close()
         print(f"Overall average {metric} curve saved to {out_file}")
 
-def evaluate_final_round_samples(final_round_idx, exp_dir, esm_fold_gpus=1, args=None):
-    """Perform additional pLDDT evaluation on final round filtered samples
+def evaluate_final_round_samples(final_round_idx, exp_dir, eval_tasks, esm_fold_gpus=1, args=None):
+    """Perform additional evaluation on final round filtered samples
     
     Args:
         final_round_idx: Final round index
         exp_dir: Experiment directory path
-        esm_fold_gpus: Number of ESM-Fold workers for parallel computation
+        eval_tasks: List of evaluation metrics to run
+        esm_fold_gpus: Number of structure evaluation workers
         args: Command line arguments
     
     Returns:
         Updated JSON data
     """
-    logger.info(f"Starting additional pLDDT evaluation for round {final_round_idx} filtered samples...")
+    logger.info(f"Starting additional evaluation for round {final_round_idx} filtered samples...")
     
     final_round_dir = os.path.join(exp_dir, f'round_{final_round_idx}')
     json_file = os.path.join(final_round_dir, f"filtered_sequences_round_{final_round_idx}.json")
@@ -632,9 +636,10 @@ def evaluate_final_round_samples(final_round_idx, exp_dir, esm_fold_gpus=1, args
     
     logger.info(f"Written {sequence_count} final round filtered sequences to temporary FASTA file: {tmp_fasta}")
     
-    # Run pLDDT evaluation
-    eval_tasks = ["pLDDT"]
-    logger.info(f"Running pLDDT evaluation for final round samples...")
+    # Run evaluation (structure + fitness metrics from TTS config)
+    if isinstance(eval_tasks, str):
+        eval_tasks = [eval_tasks]
+    logger.info(f"Running final-round evaluation tasks: {eval_tasks}")
     verifier(tmp_fasta, eval_tasks, esm_fold_gpus, args)
     
     # Update JSON data from evaluation results
@@ -653,23 +658,28 @@ def evaluate_final_round_samples(final_round_idx, exp_dir, esm_fold_gpus=1, args
                 if 'score' not in entry:
                     entry['score'] = {}
                 
-                # Update pLDDT score, overwrite if already exists
-                if "pLDDT" in eval_seq['annotations']:
-                    entry['score']["pLDDT"] = float(eval_seq['annotations'].get("pLDDT", 0))
-                    updated_count += 1
-                    logger.info(f"Updated pLDDT score for sample {sample_id} sequence {seq_idx}: {entry['score']['pLDDT']}")
-                else:
-                    logger.warning(f"Warning: pLDDT evaluation result not found for sample {sample_id} sequence {seq_idx}")
+                for metric in eval_tasks:
+                    if metric in eval_seq.get('annotations', {}):
+                        entry['score'][metric] = float(eval_seq['annotations'][metric])
+                        updated_count += 1
+                        logger.info(
+                            f"Updated {metric} for sample {sample_id} seq {seq_idx}: "
+                            f"{entry['score'][metric]}"
+                        )
+                    else:
+                        logger.warning(
+                            f"Warning: {metric} not found for sample {sample_id} sequence {seq_idx}"
+                        )
             else:
                 logger.warning(f"Warning: Evaluation results not found for sample {sample_id} sequence {seq_idx}")
     
-    logger.info(f"Successfully updated pLDDT scores for {updated_count} sequences")
+    logger.info(f"Successfully updated scores for {updated_count} metric entries")
     
     # Save updated JSON
     with open(json_file, 'w') as f:
         json.dump(data, f, indent=2)
     
-    logger.info(f"Final round filtered samples pLDDT evaluation completed, results saved to {json_file}")
+    logger.info(f"Final round filtered samples evaluation completed, results saved to {json_file}")
     
     return data
 
@@ -682,7 +692,11 @@ def main():
     parser.add_argument('--exp-dir', type=str, required=True, help='Experiment directory')
     parser.add_argument('--eval-filter', type=str, required=False, help='Evaluation task filters, multiple filters separated by commas')
     parser.add_argument('--eval-task-weights', type=str, required=True, help='Evaluation task weights, multiple weights separated by commas')
-    parser.add_argument('--esm-fold-gpus', type=int, default=1, help='Number of ESM-Fold GPUs for parallel computation')
+    parser.add_argument('--esm-fold-gpus', type=int, default=1, help='Number of GPUs for structure evaluation (ESMFold/AF3)')
+    parser.add_argument('--structure-backend', type=str, default=None,
+                        help='Structure backend: af3 or esmfold (default: env STRUCTURE_BACKEND or af3)')
+    parser.add_argument('--af3-dry-run', action='store_true',
+                        help='Only generate AF3 job JSON and print launch command')
     parser.add_argument('--reaction', type=str, required=False, help='Reaction equation')
     parser.add_argument('--sort-by', type=str, required=False, default="weighted_score", help='Specify multi-objective sorting scheme')
     parser.add_argument('--target-temp', type=float, required=False, default=0.0, help='Target temperature')
@@ -701,6 +715,9 @@ def main():
     parser.add_argument('--mutation-ratio', type=float, required=False, default=0.1, help='Mutation ratio')
 
     args = parser.parse_args()
+
+    if args.structure_backend is None:
+        args.structure_backend = os.environ.get("STRUCTURE_BACKEND", "af3")
     
     # Create experiment directory
     os.makedirs(args.exp_dir, exist_ok=True)
@@ -847,7 +864,7 @@ def main():
     # Perform additional pLDDT evaluation on final round filtered samples
     final_round_idx = args.rounds  # Final round index
     logger.info(f"\n=== Performing additional pLDDT evaluation on final round (round {final_round_idx}) filtered samples ===")
-    evaluate_final_round_samples(final_round_idx, args.exp_dir, args.esm_fold_gpus, args)
+    evaluate_final_round_samples(final_round_idx, args.exp_dir, eval_tasks, args.esm_fold_gpus, args)
     
     # If detailed plotting for individual samples is needed, uncomment below and provide sample_id
     # Example: Plot detailed data for sample_1

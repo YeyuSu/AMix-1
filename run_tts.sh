@@ -30,17 +30,19 @@ EXP_BASE_DIR="/lustre1/liutao/liutao_syy/AMix-1/experiments/sepcyss_v9/round0_ru
 
 # Evaluation task weights - Format: "metric1:weight1,metric2:weight2"
 # Positive weights mean higher is better, negative weights mean lower is better
-# Example: pLDDT:1.0,rosetta_energy:-1.0
+# Example: pLDDT:0.6,esm_fitness:0.4
 # Supported evaluation tasks:
 # - pLDDT: Protein local structure quality score (higher is better)
-# - pTM: Protein template modeling score (higher is better)  
+# - pTM: Protein template modeling score (higher is better)
+# - esm_fitness: ESM2 delta PLL vs WT (higher is better)
 # - rosetta_energy: Rosetta energy score (lower is better)
-EVAL_TASK_WEIGHTS="pLDDT:1.0"
+STRUCTURE_BACKEND="${STRUCTURE_BACKEND:-af3}"
+EVAL_TASK_WEIGHTS="pLDDT:0.6,esm_fitness:0.4"
 
 # Evaluation filter - Format: "metric1>value1,metric2<value2"
 # Supports: >, <, >=, <=, ==, !=
 # Example: pLDDT>80,progen_nll<10
-EVAL_FILTER="pLDDT>=75"
+EVAL_FILTER="pLDDT>=75,esm_fitness>=0"
 
 # Iteration and generation parameters
 ROUNDS=10
@@ -101,7 +103,9 @@ OPTIONS:
     --num-seqs NUM             Number of sequences to generate
     --batch-size NUM           Batch size for processing
     --infer-type STR           Inference type (supports 'profile')
-    --esm-fold-gpus NUM        Number of ESM-Fold GPUs
+    --esm-fold-gpus NUM        Number of structure evaluation GPUs
+    --structure-backend STR    Structure backend: af3 or esmfold
+    --af3-dry-run              Generate AF3 jobs only (no AF3 run)
     --reaction STR             Reaction equation
     --mutation-ratio FLOAT     Mutation ratio
     --sort-by STR              Sorting method
@@ -178,6 +182,8 @@ parse_arguments() {
             --batch-size) BATCH_SIZE="$2"; shift ;;
             --infer-type) INFER_TYPE="$2"; shift ;;
             --esm-fold-gpus) ESM_FOLD_GPUS="$2"; shift ;;
+            --structure-backend) STRUCTURE_BACKEND="$2"; shift ;;
+            --af3-dry-run) AF3_DRY_RUN=1 ;;
             --reaction) REACTION="$2"; shift ;;
             --mutation-ratio) MUTATION_RATIO="$2"; shift ;;
             --sort-by) SORT_BY="$2"; shift ;;
@@ -225,6 +231,7 @@ main() {
     echo "Model checkpoint: $CKPT_FILE"
     echo "Inference steps: $INFER_STEP"
     echo "Batch size: $BATCH_SIZE"
+    echo "Structure backend: $STRUCTURE_BACKEND"
     echo "ESM-Fold GPUs: $ESM_FOLD_GPUS"
     echo "Sort by: $SORT_BY"
     echo "=========================================="
@@ -250,6 +257,7 @@ main() {
         --batch-size \"$BATCH_SIZE\" \
         --infer-type \"$INFER_TYPE\" \
         --esm-fold-gpus \"$ESM_FOLD_GPUS\" \
+        --structure-backend \"$STRUCTURE_BACKEND\" \
         --target-ec \"$TARGET_EC\" \
         --reaction \"$REACTION\" \
         --target-temp \"$TARGET_TEMP\" \
@@ -259,6 +267,10 @@ main() {
     # Add evaluation filter if provided
     if [ ! -z "$EVAL_FILTER" ]; then
         CMD="$CMD --eval-filter \"$EVAL_FILTER\""
+    fi
+
+    if [ "${AF3_DRY_RUN:-0}" -eq 1 ]; then
+        CMD="$CMD --af3-dry-run"
     fi
     
     # Execute command

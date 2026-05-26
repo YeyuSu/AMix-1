@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SepCysS AF3 + ESM Fitness 实施记录 | sepcyss/af3-esm-fitness</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface2: #243044;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent2: #3fb950;
+      --warn: #d29922;
+      --err: #f85149;
+      --border: #30363d;
+      --code-bg: #161b22;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; }
+    h2 {
+      font-size: 1.25rem;
+      margin: 2.5rem 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--accent);
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 1.5rem 0 0.75rem;
+      color: var(--accent);
+    }
+    h4 { font-size: 0.95rem; margin: 1rem 0 0.5rem; color: var(--muted); }
+    p { margin-bottom: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1rem 0;
+    }
+    .card.ok { border-left: 3px solid var(--accent2); }
+    .card.note { border-left: 3px solid var(--warn); }
+    .card.fail { border-left: 3px solid var(--err); }
+    ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom: 0.4rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface2); color: var(--accent); font-weight: 600; }
+    tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+    code, .mono {
+      font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 0.12em 0.35em;
+      border-radius: 4px;
+      color: #79c0ff;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: #c9d1d9;
+      margin: 1rem 0;
+    }
+    .flow {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre;
+      color: #c9d1d9;
+      margin: 1rem 0;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.78rem;
+      margin: 0.15rem 0.25rem 0.15rem 0;
+      color: var(--muted);
+    }
+    .tag.done { color: var(--accent2); border-color: var(--accent2); }
+    .tag.pending { color: var(--warn); border-color: var(--warn); }
+    .tag.fail { color: var(--err); border-color: var(--err); }
+    .steps { counter-reset: step; list-style: none; margin-left: 0; }
+    .steps > li {
+      position: relative;
+      padding-left: 2.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px dashed var(--border);
+    }
+    .steps > li:last-child { border-bottom: none; }
+    .steps > li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      background: var(--accent);
+      color: var(--bg);
+      border-radius: 50%;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-title { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .toc { columns: 2; column-gap: 2rem; font-size: 0.9rem; }
+    .toc li { break-inside: avoid; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .highlight { color: var(--accent2); font-weight: 600; }
+    .status-ok { color: var(--accent2); }
+    .status-warn { color: var(--warn); }
+    .status-fail { color: var(--err); }
+    nav.toc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>SepCysS AF3 + ESM Fitness 实施记录</h1>
+      <p class="subtitle">
+        分支 <code>sepcyss/af3-esm-fitness</code> · 执行日期 2026-05-26 ·
+        供 Review 用的逐步实施文档
+      </p>
+      <p style="margin-top: 0.75rem;">
+        <span class="tag done">AF3 结构评估</span>
+        <span class="tag done">MSA 母版复用</span>
+        <span class="tag done">esm_fitness</span>
+        <span class="tag done">集群 bjmurun</span>
+        <span class="tag done">单测 3/3</span>
+        <span class="tag pending">ESM 权重待缓存</span>
+        <span class="tag pending">AF3 生产跑未执行</span>
+      </p>
+    </header>
+
+    <nav class="toc-box">
+      <h3 style="margin-top:0;">目录</h3>
+      <ol class="toc">
+        <li><a href="#goal">1. 目标与范围</a></li>
+        <li><a href="#branch">2. Git 分支</a></li>
+        <li><a href="#arch">3. 架构变更</a></li>
+        <li><a href="#step-msa">4. AF3 MSA Patch 模块</a></li>
+        <li><a href="#step-parser">5. AF3 输出解析</a></li>
+        <li><a href="#step-fold">6. fold_eval_af3.py</a></li>
+        <li><a href="#step-esm">7. ESM Fitness 模块</a></li>
+        <li><a href="#step-metrics">8. metrics.py / verifier</a></li>
+        <li><a href="#step-tts">9. TTS 主循环改动</a></li>
+        <li><a href="#step-run">10. run_tts.sh 默认配置</a></li>
+        <li><a href="#step-pipeline">11. SepCysS Pipeline 脚本</a></li>
+        <li><a href="#step-cluster">12. 集群 AF3 使用说明</a></li>
+        <li><a href="#step-fixtures">13. AF3_example / Fixtures</a></li>
+        <li><a href="#step-test">14. 验证与单测</a></li>
+        <li><a href="#step-docs">15. 文档更新</a></li>
+        <li><a href="#pending">16. 待你 Review / 后续操作</a></li>
+      </ol>
+    </nav>
+
+    <!-- ========== 1. GOAL ========== -->
+    <section id="goal">
+      <h2>1. 目标与范围</h2>
+      <div class="card ok">
+        <p><strong>科学目标</strong>：SepCysS V9 Round0 定向进化从「仅 pLDDT（ESMFold）」升级为
+          <span class="highlight">AF3 复合物结构分 + ESM2 突变 fitness</span> 联合筛选。</p>
+        <ul>
+          <li>结构 backend 默认 <code>af3</code>，保留 <code>esmfold</code> fallback</li>
+          <li>AF3 输入为 V9 二聚体 + PLP + PhSH 复合物；MSA 从母版 <code>*_data.json</code> 复用，单点突变只 patch <code>&gt;query</code></li>
+          <li>新指标 <code>esm_fitness = esm_pll(mut) − esm_pll(WT)</code></li>
+          <li>默认权重 <code>pLDDT:0.6, esm_fitness:0.4</code>；过滤 <code>pLDDT&gt;=75, esm_fitness&gt;=0</code></li>
+        </ul>
+      </div>
+      <div class="card note">
+        <p><strong>不在本次范围</strong>：不修改 AMix-1 生成模型 / profile 逻辑；不自动 git push；
+          不扩展其他硫醇配体 SMILES（PhSH 模板固定）。</p>
+      </div>
+    </section>
+
+    <!-- ========== 2. BRANCH ========== -->
+    <section id="branch">
+      <h2>2. Git 分支</h2>
+      <pre>git checkout sepcyss/v9-evolution
+git checkout -b sepcyss/af3-esm-fitness</pre>
+      <p>当前工作分支：<code>sepcyss/af3-esm-fitness</code>（自 <code>sepcyss/v9-evolution</code> 分出）。</p>
+    </section>
+
+    <!-- ========== 3. ARCH ========== -->
+    <section id="arch">
+      <h2>3. 架构变更</h2>
+      <div class="flow">tts_EvoAMix-1.py
+  └── run_batch_evaluation()
+        └── metrics.verifier(eval_tasks)
+              ├── evaluate_structure()     ← 新增 dispatcher
+              │     ├── backend=af3  → fold_eval_af3.py
+              │     └── backend=esmfold → fold_eval_tts.py (原有)
+              └── evaluate_esm_fitness()   ← 新增独立 task
+                    └── esm_fitness_eval.py (ESM2 650M PLL)</div>
+
+      <table>
+        <thead>
+          <tr><th>改动前</th><th>改动后</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>verifier()</code> 请求 pLDDT 时硬调 <code>evaluate_esmfold()</code></td>
+            <td>调 <code>evaluate_structure()</code>，按 <code>STRUCTURE_BACKEND</code> 分流</td>
+          </tr>
+          <tr>
+            <td>终轮复评估仅 <code>["pLDDT"]</code></td>
+            <td>使用 TTS 配置的完整 <code>eval_tasks</code>（含 esm_fitness）</td>
+          </tr>
+          <tr>
+            <td>排序仅 pLDDT</td>
+            <td>加权 <code>pLDDT + esm_fitness</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========== STEPS LIST ========== -->
+    <section>
+      <h2>4–15. 逐步实施明细</h2>
+      <ol class="steps">
+
+        <!-- STEP 4 -->
+        <li id="step-msa">
+          <div class="step-title">Step 4 — 新增 <code>af3_msa_patch.py</code></div>
+          <p>路径：<code>src/evaluation/af3_msa_patch.py</code>（~90 行）</p>
+          <table>
+            <tr><th>函数</th><th>行为</th></tr>
+            <tr>
+              <td><code>replace_msa_query(msa_a3m, new_query_seq)</code></td>
+              <td>在 A3M 字符串中<strong>仅替换</strong> <code>&gt;query</code> 块下的序列行；<code>&gt;hit*</code> 同源序列行不动</td>
+            </tr>
+            <tr>
+              <td><code>count_mutations(wt, mutant)</code></td>
+              <td>Hamming 距离；≠1 时 <code>logger.warning</code>（预期单点突变）</td>
+            </tr>
+            <tr>
+              <td><code>patch_af3_data_json(template, seq_id, mutant_seq, wt_seq)</code></td>
+              <td>深拷贝母版 JSON → patch <code>sequences[0].protein.sequence</code>、<code>unpairedMsa</code>、<code>pairedMsa</code> → 设置唯一 <code>name</code>（如 <code>AfSepCysS_V9_{seq_id}</code>）</td>
+            </tr>
+          </table>
+          <div class="card note">
+            <p>209 位非 Lys（Schiff 碱）时 warn，仍允许 patch（与 bondedAtomPairs 约束可能冲突）。</p>
+          </div>
+        </li>
+
+        <!-- STEP 5 -->
+        <li id="step-parser">
+          <div class="step-title">Step 5 — 新增 <code>af3_output_parser.py</code></div>
+          <p>路径：<code>src/evaluation/af3_output_parser.py</code>（~100 行）</p>
+          <p>基于本地样例 <code>AF3_example/afsepcyss_v9dimer_phsh/</code> 确立解析规则：</p>
+          <table>
+            <tr><th>TTS 字段</th><th>AF3 来源</th><th>V9 WT 样例（best seed=2, sample=0）</th></tr>
+            <tr>
+              <td><code>pLDDT</code></td>
+              <td>best sample 的 <code>*_confidences.json</code> 中链 <strong>A</strong> 的 <code>mean(atom_plddts)</code></td>
+              <td class="status-ok"><strong>86.79</strong></td>
+            </tr>
+            <tr>
+              <td><code>pTM</code></td>
+              <td>同 sample 的 <code>*_summary_confidences.json</code> → <code>iptm</code></td>
+              <td class="status-ok"><strong>0.54</strong></td>
+            </tr>
+            <tr>
+              <td>选 best sample</td>
+              <td><code>*_ranking_scores.csv</code> 中 <code>ranking_score</code> 最大行</td>
+              <td>seed=2, sample=0, score≈0.553</td>
+            </tr>
+          </table>
+          <p>输出目录命名：<code>{name.lower()}/</code>，例如 <code>AfSepCysS_V9dimer_PhSH</code> → <code>afsepcyss_v9dimer_phsh/</code></p>
+        </li>
+
+        <!-- STEP 6 -->
+        <li id="step-fold">
+          <div class="step-title">Step 6 — 新增 <code>fold_eval_af3.py</code></div>
+          <p>路径：<code>src/evaluation/fold_eval_af3.py</code>（~200 行）· CLI 与 <code>fold_eval_tts.py</code> 对齐：<code>-i FASTA -o OUTDIR</code></p>
+
+          <h4>批量流程</h4>
+          <ol>
+            <li>读 <code>AF3_MSA_DATA_TEMPLATE</code>（母版 <code>*_data.json</code>，~6MB，7603 条 MSA）</li>
+            <li>每条 FASTA → <code>patch_af3_data_json()</code> → 写入 <code>${AF3_JOB_DIR}/{name}_data.json</code></li>
+            <li>按 launch mode 提交 AF3</li>
+            <li>轮询等待输出目录出现 <code>*_ranking_scores.csv</code></li>
+            <li>解析 pLDDT/pTM 写回 FASTA header；复制 best <code>.cif</code> 到 <code>-o</code> 目录</li>
+          </ol>
+
+          <h4>集群启动模式（<code>AF3_LAUNCH_MODE</code>）</h4>
+          <table>
+            <tr><th>模式</th><th>条件</th><th>命令</th></tr>
+            <tr>
+              <td><code>local</code></td>
+              <td>smoke / n_jobs &lt; 50</td>
+              <td><code>bash AF3.01RUN.sh .../*_data.json</code></td>
+            </tr>
+            <tr>
+              <td><code>slurm</code> 逐文件</td>
+              <td>n_jobs &lt; 50 且 mode=slurm</td>
+              <td><code>bjmurun-l40|l48 1 1 AF3.01RUN.sh file1 file2 ...</code></td>
+            </tr>
+            <tr>
+              <td><code>slurm</code> 整目录</td>
+              <td>n_jobs ≥ 50（TTS Round0 生产）</td>
+              <td><code>bjmurun-l40|l48 1 1 AF3.01RUN.input_dir_noembeddings_v2.sh /abs/path/AF3_JOB_DIR</code></td>
+            </tr>
+            <tr>
+              <td><code>auto</code>（默认）</td>
+              <td>阈值 <code>AF3_BATCH_THRESHOLD=50</code></td>
+              <td>&lt;50 → local；≥50 → slurm 整目录</td>
+            </tr>
+          </table>
+
+          <h4>环境变量</h4>
+          <pre>AF3_WORK_DIR          # 含 AF3.01RUN.sh 的目录（必填，用户本地配置）
+AF3_JOB_DIR           # 生成 *_data.json 的绝对路径
+AF3_MSA_DATA_TEMPLATE # 母版 data.json
+AF3_LAUNCH_MODE       # auto | local | slurm
+AF3_BATCH_THRESHOLD   # 默认 50
+AF3_SLURM_QUEUE       # l40 | l48
+AF3_WAIT_TIMEOUT_SEC  # 默认 86400
+AF3_POLL_INTERVAL_SEC # 默认 60</pre>
+        </li>
+
+        <!-- STEP 7 -->
+        <li id="step-esm">
+          <div class="step-title">Step 7 — 新增 <code>esm_fitness_eval.py</code></div>
+          <p>路径：<code>src/evaluation/esm_fitness_eval.py</code></p>
+          <ul>
+            <li>模型：<code>esm2_t36_3B_UR50D</code>（fair-esm 本地 <code>src/checkpoints/esm2_t36_3B_UR50D.pt</code>）</li>
+            <li>HF 缓存：<code>/appsnew/home/liutao/liutao_syy/lustre1/.cache/huggingface</code>（镜像 <code>hf-mirror.com</code>）</li>
+            <li>算法：逐位 mask pseudo-log-likelihood（PLL）</li>
+            <li>输出：<code>esm_pll</code>、<code>esm_fitness = esm_pll(mut) − esm_pll(WT)</code></li>
+            <li>WT 参考序列：从 <code>args.init_data</code> 读第一条 FASTA/A3M（优先 <code>AfSepCysS-V9.fasta</code>）</li>
+          </ul>
+        </li>
+
+        <!-- STEP 8 -->
+        <li id="step-metrics">
+          <div class="step-title">Step 8 — 修改 <code>metrics.py</code></div>
+          <p>路径：<code>src/evaluation/metrics.py</code></p>
+          <table>
+            <tr><th>新增函数</th><th>说明</th></tr>
+            <tr><td><code>evaluate_af3()</code></td><td>子进程调 <code>fold_eval_af3.py</code>；支持 <code>args.af3_dry_run</code></td></tr>
+            <tr><td><code>evaluate_structure()</code></td><td>读 <code>STRUCTURE_BACKEND</code> / <code>args.structure_backend</code> 分流 af3|esmfold</td></tr>
+            <tr><td><code>evaluate_esm_fitness()</code></td><td>调 esm_fitness_eval；写回 FASTA annotations</td></tr>
+          </table>
+          <p><code>verifier()</code> 改动：原 <code>evaluate_esmfold(...)</code> 改为 <code>evaluate_structure(...)</code>。</p>
+          <p><code>METRICS</code> 字典注册：<code>"esm_fitness": evaluate_esm_fitness</code>。</p>
+          <p><code>evaluate_esmfold()</code> 原实现<strong>保留不变</strong>（esmfold fallback 仍可用）。</p>
+        </li>
+
+        <!-- STEP 9 -->
+        <li id="step-tts">
+          <div class="step-title">Step 9 — 修改 <code>tts_EvoAMix-1.py</code></div>
+          <p>路径：<code>src/tts_EvoAMix-1.py</code></p>
+          <table>
+            <tr><th>改动点</th><th>内容</th></tr>
+            <tr>
+              <td>新 CLI</td>
+              <td><code>--structure-backend</code>（默认读 env，fallback <code>af3</code>）；
+                  <code>--af3-dry-run</code>（只生成 job JSON）</td>
+            </tr>
+            <tr>
+              <td><code>evaluate_final_round_samples()</code></td>
+              <td>签名增加 <code>eval_tasks</code>；不再硬编码 <code>["pLDDT"]</code>，终轮复跑完整指标集</td>
+            </tr>
+            <tr>
+              <td>默认分 fallback</td>
+              <td>缺失 <code>esm_fitness</code> 时默认 0.0</td>
+            </tr>
+          </table>
+        </li>
+
+        <!-- STEP 10 -->
+        <li id="step-run">
+          <div class="step-title">Step 10 — 修改 <code>run_tts.sh</code></div>
+          <p>路径：<code>run_tts.sh</code></p>
+          <table>
+            <tr><th>项</th><th>改动前</th><th>改动后</th></tr>
+            <tr>
+              <td>结构 backend</td>
+              <td>（无，隐式 ESMFold）</td>
+              <td><code>STRUCTURE_BACKEND="${STRUCTURE_BACKEND:-af3}"</code></td>
+            </tr>
+            <tr>
+              <td>权重</td>
+              <td><code>pLDDT:1.0</code></td>
+              <td><code>pLDDT:0.6,esm_fitness:0.4</code></td>
+            </tr>
+            <tr>
+              <td>过滤</td>
+              <td><code>pLDDT&gt;=75</code></td>
+              <td><code>pLDDT&gt;=75,esm_fitness&gt;=0</code></td>
+            </tr>
+            <tr>
+              <td>新 flag</td>
+              <td>—</td>
+              <td><code>--structure-backend</code>、<code>--af3-dry-run</code></td>
+            </tr>
+          </table>
+        </li>
+
+        <!-- STEP 11 -->
+        <li id="step-pipeline">
+          <div class="step-title">Step 11 — SepCysS Pipeline 脚本</div>
+          <table>
+            <tr><th>文件</th><th>改动</th></tr>
+            <tr>
+              <td><code>experiments/sepcyss_v9/env.sh</code></td>
+              <td>增加 AF3 环境变量默认值（<code>AF3_JOB_DIR</code>、<code>AF3_MSA_DATA_TEMPLATE</code>、<code>AF3_LAUNCH_MODE</code> 等）</td>
+            </tr>
+            <tr>
+              <td><code>experiments/sepcyss_v9/config/af3.env.example</code></td>
+              <td>新建；AF3 变量模板（供本地 copy 修改）</td>
+            </tr>
+            <tr>
+              <td><code>scripts/step02_round0_tts.sh</code></td>
+              <td>改为 AF3 + 双指标：<code>--structure-backend af3</code>、新 weights/filter；输出目录 <code>50_50_10_af3_esm</code></td>
+            </tr>
+            <tr>
+              <td><code>scripts/run_baseline_plddt.sh</code></td>
+              <td>改为调 <code>evaluate_structure()</code>（随 <code>STRUCTURE_BACKEND</code> 走 AF3 或 ESMFold）</td>
+            </tr>
+          </table>
+        </li>
+
+        <!-- STEP 12 -->
+        <li id="step-cluster">
+          <div class="step-title">Step 12 — 集群 AF3 使用说明 → <code>AGENTS.md</code></div>
+          <p>按你的要求，集群说明写入全局 <strong><code>AGENTS.md</code></strong>（非单独 HTML），新增章节：</p>
+          <p><strong>Cluster AF3 Usage（集群 AlphaFold3 使用说明）</strong></p>
+          <table>
+            <tr><th>场景</th><th>job 数</th><th>方式</th></tr>
+            <tr><td>Smoke test</td><td>1–几条</td><td>直接 <code>bash AF3.01RUN.sh *_data.json</code></td></tr>
+            <tr><td>小批量</td><td>&lt; 50</td><td>直接 bash 或 bjmurun 逐文件</td></tr>
+            <tr><td>TTS 生产 Round0</td><td>≥ 50</td><td><code>bjmurun-l40|l48 1 1 AF3.01RUN.input_dir_noembeddings_v2.sh /绝对路径/input_dir</code></td></tr>
+          </table>
+          <div class="card note">
+            <p><strong>login 节点</strong>仅做小批量；<code>AF3_JOB_DIR</code> 必须为<strong>绝对路径</strong>（整目录 slurm 脚本要求）。</p>
+          </div>
+        </li>
+
+        <!-- STEP 13 -->
+        <li id="step-fixtures">
+          <div class="step-title">Step 13 — AF3_example / Fixtures / gitignore</div>
+          <table>
+            <tr><th>路径</th><th>处理</th></tr>
+            <tr><td><code>AF3_example/AfSepCysS_V9dimer_PhSH.json</code></td><td>保留（4KB 格式参考）</td></tr>
+            <tr><td><code>AF3_example/afsepcyss_v9dimer_phsh/*_data.json</code></td><td><strong>gitignore</strong>；本地 MSA 母版（~6MB，必备）</td></tr>
+            <tr><td><code>AF3_example/afsepcyss_v9dimer_phsh/</code> 完整输出</td><td><strong>gitignore</strong>（~65MB）</td></tr>
+            <tr><td><code>AF3_example/fixtures/</code></td><td>保留小文件供单测：ranking_scores、summary、chainA plddt 子集、toy MSA</td></tr>
+            <tr><td><code>AF3_example/.gitignore</code></td><td>新建</td></tr>
+            <tr><td><code>AF3_example/README.md</code></td><td>新建；集群用法指向 AGENTS.md</td></tr>
+          </table>
+        </li>
+
+        <!-- STEP 14 -->
+        <li id="step-test">
+          <div class="step-title">Step 14 — 验证与单测</div>
+
+          <h4>14.1 单元测试 <span class="status-ok">通过 3/3</span></h4>
+          <pre>python -m unittest tests/test_af3_eval.py -v
+
+test_count_mutations ... ok
+test_replace_msa_query_only_query ... ok
+test_parse_v9_example ... ok   # pLDDT≈86.79, pTM≈0.54, seed=2 sample=0</pre>
+
+          <h4>14.2 AF3 dry-run smoke <span class="status-ok">通过</span></h4>
+          <pre>export AF3_WORK_DIR=/tmp/af3_work
+export AF3_JOB_DIR=/lustre1/.../experiments/sepcyss_v9/af3_jobs
+export AF3_MSA_DATA_TEMPLATE=.../afsepcyss_v9dimer_phsh_data.json
+
+python evaluation/fold_eval_af3.py -i test_v9.fasta -o /tmp/af3_out --dry-run
+
+# 输出示例：
+# AF3 launch mode=local, n_jobs=1
+# Command: bash /tmp/af3_work/AF3.01RUN.sh .../AfSepCysS_V9_AfSepCysS_V9_data.json</pre>
+          <p>成功生成 <code>{name}_data.json</code> 到 <code>AF3_JOB_DIR</code>；WT 自身 mutations=0 会 warn（预期行为）。</p>
+
+          <h4>14.3 ESM fitness smoke <span class="status-ok">通过</span></h4>
+          <div class="card ok">
+            <p>配置：<code>ESM_FITNESS_CHECKPOINT=src/checkpoints/esm2_t36_3B_UR50D.pt</code>（fair-esm 本地加载，不走 Meta CDN）。</p>
+            <p>V9 WT 结果：<code>esm_fitness=0.0000</code>（符合预期）。</p>
+          </div>
+
+          <h4>14.4 完整 TTS 1-round / AF3 生产跑 <span class="status-warn">未执行</span></h4>
+          <p>需你先配置 <code>AF3_WORK_DIR</code> 指向含 <code>AF3.01RUN.sh</code> 的真实目录后再跑。</p>
+        </li>
+
+        <!-- STEP 15 -->
+        <li id="step-docs">
+          <div class="step-title">Step 15 — 其他文档更新</div>
+          <table>
+            <tr><th>文件</th><th>内容</th></tr>
+            <tr><td><code>AGENTS.md</code></td><td>Repository Layout 补充新模块；Cluster AF3 Usage 专节；Architecture 数据流说明</td></tr>
+            <tr><td><code>experiments/sepcyss_v9/PIPELINE_WORKFLOW_AND_TIMING.md</code></td><td>分支改为 af3-esm-fitness；Round0 双指标表；链接 AGENTS.md</td></tr>
+            <tr><td>本 HTML</td><td><code>AMix_TTS_workflow_README/AMix_AF3_ESM_fitness_implementation_record.html</code></td></tr>
+          </table>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- ========== PENDING ========== -->
+    <section id="pending">
+      <h2>16. 待你 Review / 后续操作</h2>
+
+      <h3>Review 检查清单</h3>
+      <table>
+        <thead>
+          <tr><th>#</th><th>检查项</th><th>你的决定</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>默认权重 <code>pLDDT:0.6, esm_fitness:0.4</code> 是否合理？</td><td>待填</td></tr>
+          <tr><td>2</td><td>filter <code>esm_fitness&gt;=0</code> 是否过严？smoke 后是否改为 <code>&gt;=-0.5</code>？</td><td>待填</td></tr>
+          <tr><td>3</td><td>AF3 复合物模板固定 PhSH；Round1 其他硫醇是否 Phase 2 再做？</td><td>待填</td></tr>
+          <tr><td>4</td><td><code>AF3_WORK_DIR</code> 实际路径（含 AF3.01RUN.sh 的目录）</td><td>待填</td></tr>
+          <tr><td>5</td><td>生产队列默认 <code>l48</code>；是否改为 <code>l40</code>？</td><td>待填</td></tr>
+          <tr><td>6</td><td>209 位突变：warn 继续 vs skip AF3 job？</td><td>待填</td></tr>
+        </tbody>
+      </table>
+
+      <h3>建议下一步命令</h3>
+      <pre># 1. 配置 AF3（编辑 env.sh 或 export）
+export AF3_WORK_DIR=/your/path/to/AF3/scripts
+
+# 2. TTS smoke（只生成 AF3 job，不提交）
+./run_tts.sh --rounds 1 --num-seqs 3 --structure-backend af3 --af3-dry-run
+
+# 3. 单条 AF3 bash smoke（login 节点）
+cd ${AF3_WORK_DIR}
+bash AF3.01RUN.sh ${AF3_JOB_DIR}/*_data.json
+
+# 4. ESM fitness 基线（需先缓存 ESM2 650M 权重）
+cd src && python -c "
+from evaluation.metrics import evaluate_esm_fitness
+import argparse
+args = argparse.Namespace(init_data='../experiments/sepcyss_v9/init_data')
+evaluate_esm_fitness('../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta', args)
+"
+
+# 5. Round0 生产（50 seq × 10 轮，≥50 自动 slurm 整目录）
+bash experiments/sepcyss_v9/scripts/step02_round0_tts.sh</pre>
+
+      <h3>新增 / 修改文件一览</h3>
+      <table>
+        <thead>
+          <tr><th>状态</th><th>路径</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="status-ok">新增</td><td><code>src/evaluation/af3_msa_patch.py</code></td></tr>
+          <tr><td class="status-ok">新增</td><td><code>src/evaluation/af3_output_parser.py</code></td></tr>
+          <tr><td class="status-ok">新增</td><td><code>src/evaluation/fold_eval_af3.py</code></td></tr>
+          <tr><td class="status-ok">新增</td><td><code>src/evaluation/esm_fitness_eval.py</code></td></tr>
+          <tr><td class="status-ok">新增</td><td><code>tests/test_af3_eval.py</code></td></tr>
+          <tr><td class="status-ok">新增</td><td><code>AF3_example/fixtures/</code>、<code>.gitignore</code>、<code>README.md</code></td></tr>
+          <tr><td class="status-ok">新增</td><td><code>experiments/sepcyss_v9/config/af3.env.example</code></td></tr>
+          <tr><td class="status-ok">修改</td><td><code>src/evaluation/metrics.py</code></td></tr>
+          <tr><td class="status-ok">修改</td><td><code>src/tts_EvoAMix-1.py</code></td></tr>
+          <tr><td class="status-ok">修改</td><td><code>run_tts.sh</code></td></tr>
+          <tr><td class="status-ok">修改</td><td><code>experiments/sepcyss_v9/env.sh</code></td></tr>
+          <tr><td class="status-ok">修改</td><td><code>experiments/sepcyss_v9/scripts/step02_round0_tts.sh</code></td></tr>
+          <tr><td class="status-ok">修改</td><td><code>experiments/sepcyss_v9/scripts/run_baseline_plddt.sh</code></td></tr>
+          <tr><td class="status-ok">修改</td><td><code>AGENTS.md</code></td></tr>
+          <tr><td class="status-ok">修改</td><td><code>experiments/sepcyss_v9/PIPELINE_WORKFLOW_AND_TIMING.md</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p>
+        生成时间：2026-05-26 · 分支 <code>sepcyss/af3-esm-fitness</code> ·
+        相关规划：<code>SepCysS_FITNESS_DEFINITION.md</code> /
+        <code>AGENTS.md#cluster-af3-usage</code> /
+        <code>AF3_example/README.md</code>
+      </p>
+      <p>在浏览器中打开本文件即可 Review；如需修改实施细节请直接在对应 Step 下标注。</p>
+    </footer>
+  </div>
+</body>
+</html>

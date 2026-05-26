@@ -1,17 +1,30 @@
 #!/usr/bin/env bash
-# Step 1: ESM-Fold baseline pLDDT for AfSepCysS-V9
+# Baseline structure scores for AfSepCysS-V9 (AF3 or ESMFold via STRUCTURE_BACKEND)
 set -euo pipefail
 cd /lustre1/liutao/liutao_syy/AMix-1/src
 FASTA="../experiments/sepcyss_v9/init_data/AfSepCysS-V9.fasta"
 OUTDIR="../experiments/sepcyss_v9/baseline_fold"
 mkdir -p "$OUTDIR"
+
+BACKEND="${STRUCTURE_BACKEND:-af3}"
+echo "Structure backend: ${BACKEND}"
 echo "Input: $FASTA"
-echo "Output dir: $OUTDIR"
-python evaluation/fold_eval_tts.py \
-  -i "$FASTA" \
-  -o "$OUTDIR" \
-  -m "" \
-  --max-tokens-per-batch 2000
+
+python - <<PY
+import os
+import sys
+sys.path.insert(0, ".")
+from evaluation.metrics import evaluate_structure
+import argparse
+
+args = argparse.Namespace(
+    init_data="../experiments/sepcyss_v9/init_data",
+    structure_backend="${BACKEND}",
+    af3_dry_run=False,
+)
+evaluate_structure("${FASTA}", structure_gpus=1, args=args)
+PY
+
 python - <<'PY'
 import sys
 sys.path.insert(0, ".")

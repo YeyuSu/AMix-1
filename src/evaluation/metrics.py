@@ -210,6 +210,69 @@ def evaluate_esmfold(eval_file, script_dir="./evaluation/", esm_fold_gpus=1, arg
         logger.info("=== ESM-Fold evaluation completed ===")
         return "ESM-Fold evaluation completed"
 
+
+def evaluate_af3(eval_file, script_dir=None, structure_gpus=1, args=None):
+    """Run AlphaFold3 structure prediction via fold_eval_af3.py."""
+    logger.info("=== Starting AF3 evaluation ===")
+    if script_dir is None:
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+    abs_eval_file = os.path.abspath(eval_file)
+    cmd = [
+        PYTHON, os.path.join(script_dir, "fold_eval_af3.py"),
+        "-i", abs_eval_file,
+        "-o", os.path.dirname(abs_eval_file),
+    ]
+    if args is not None and getattr(args, "af3_dry_run", False):
+        cmd.append("--dry-run")
+    subprocess.run(cmd, check=True, env=_subprocess_env())
+    logger.info("=== AF3 evaluation completed ===")
+    return "AF3 evaluation completed"
+
+
+def evaluate_structure(eval_file, script_dir=None, structure_gpus=1, args=None):
+    """Dispatch structure evaluation to AF3 or ESMFold based on backend setting."""
+    backend = "af3"
+    if args is not None and getattr(args, "structure_backend", None):
+        backend = args.structure_backend
+    else:
+        backend = os.environ.get("STRUCTURE_BACKEND", "af3")
+
+    if backend == "esmfold":
+        return evaluate_esmfold(
+            eval_file, script_dir=script_dir, esm_fold_gpus=structure_gpus, args=args
+        )
+    if backend == "af3":
+        return evaluate_af3(
+            eval_file, script_dir=script_dir, structure_gpus=structure_gpus, args=args
+        )
+    raise ValueError(f"Unsupported structure backend: {backend}")
+
+
+def evaluate_esm_fitness(eval_file, args=None):
+    """Compute ESM2 pseudo-log-likelihood fitness relative to WT in init_data."""
+    from evaluation.esm_fitness_eval import _load_reference_seq, evaluate_sequences
+
+    logger.info("=== Starting ESM fitness evaluation ===")
+    if args is None or not getattr(args, "init_data", None):
+        raise ValueError("init_data is required for esm_fitness evaluation")
+
+    abs_eval_file = os.path.abspath(eval_file)
+    sequences = parse_fasta(abs_eval_file)
+    wt_seq = _load_reference_seq(args.init_data)
+    scores = evaluate_sequences(sequences, wt_seq)
+
+    for seq in sequences:
+        seq_id = seq["id"].split()[0]
+        if seq_id not in scores:
+            continue
+        seq.setdefault("annotations", {})
+        seq["annotations"]["esm_pll"] = f"{scores[seq_id]['esm_pll']:.4f}"
+        seq["annotations"]["esm_fitness"] = f"{scores[seq_id]['esm_fitness']:.4f}"
+
+    write_fasta(sequences, abs_eval_file)
+    logger.info("=== ESM fitness evaluation completed ===")
+    return scores
+
 def TMalign(file1, file2, exec_path=TMALIGN_EXEC_PATH):
     """
     Run TMalign to align two PDB structures and parse the result.
@@ -685,6 +748,7 @@ METRICS = {
     "CLEAN_Distance": evaluate_clean_distance,
     "seq2phopt": evaluate_seq2phopt,  # Add seq2phopt to METRICS dictionary
     "seq2topt": evaluate_seq2topt,  # Add seq2topt to METRICS dictionary
+    "esm_fitness": evaluate_esm_fitness,
 }
 
 
@@ -745,7 +809,9 @@ def verifier(eval_file, eval_tasks, esm_fold_gpus=1, args=None):
     else:
         # If rosetta_energy is not requested but pLDDT or pTM is needed, call ESM-Fold
         if any(task in eval_tasks for task in ["pLDDT", "pTM", "TM_score", "RMSD", "clipzyme"]):
-            results["esm_fold"] = evaluate_esmfold(eval_file, esm_fold_gpus=esm_fold_gpus)
+            results["structure"] = evaluate_structure(
+                eval_file, esm_fold_gpus=esm_fold_gpus, args=args
+            )
             if "pLDDT" in eval_tasks:
                 completed_tasks.add("pLDDT")
             if "pTM" in eval_tasks:
